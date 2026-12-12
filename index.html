@@ -115,10 +115,10 @@ body{padding-bottom:0}section{display:block}
   <div class="grid" id="matList"><p class="muted">Carregando…</p></div>
  </section>
  <section>
-  <h2 id="doar">Doação em dinheiro</h2>
+  <h2 id="doar">Doação em dinheiro</h2><span id="pix-a"></span>
   <div class="card">
    <p>Contribua com qualquer valor pelo PIX. Todo o recurso vai para a compra dos materiais da lista.</p>
-   <p class="muted" style="margin:0" id="pixNome">Chave PIX · CNPJ</p><p class="pix" id="pix">55.716.057/0001-83</p><button class="sun" id="pixCopy">Copiar chave PIX</button>
+   <p class="muted" style="margin:0" id="pixNome">Chave PIX · CNPJ</p><p class="pix" id="pix" style="user-select:all;font-size:24px">55.716.057/0001-83</p><button class="sun" id="pixCopy" style="width:100%;min-height:54px;font-size:18px">COPIAR CHAVE PIX</button>
   </div>
  </section>
 </main>
@@ -135,7 +135,8 @@ const d=Math.round((alvo-hoje)/864e5),di=Math.round((ini-hoje)/864e5);
 $('#cd').textContent=di>0?`Começa em ${di} dia${di>1?'s':''} · inauguração dom 20/12, 18h30`:d>0?`Faltam ${d} dia${d>1?'s':''} · inauguração dom 20/12, 18h30`:d===0?'Hoje é a inauguração, 18h30!':'Obra entregue'}
 const msg=`*IRMÃOS À OBRA*\nJá somos mais de 100 irmãos reformando o novo templo da Igreja Nova Aliança (Rua Flamingos), de 14 a 20/12. Inauguração no culto de domingo, 20/12, às 18h30.\nVenha fazer parte! Cadastre-se, contribua e acompanhe a obra:\n${location.href.split('#')[0]}`;
 $('#share').href='https://wa.me/?text='+encodeURIComponent(msg);
-$('#pixCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#pix').textContent);toast('Chave PIX copiada')}catch(e){toast('Copie a chave: '+$('#pix').textContent)}};
+$('#pixCopy').onclick=async()=>{const k=$('#pix').textContent;let ok=false;try{await navigator.clipboard.writeText(k);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=k;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(_){}}toast(ok?'Chave PIX copiada! Cole no app do seu banco.':'Toque e segure a chave para copiar')};
+if(location.hash==='#doar'||location.hash==='#pix')setTimeout(()=>{$('#doar').scrollIntoView();$('#pixCopy').focus({preventScroll:true})},300);
 const falta=m=>Math.max(0,(Number(m.necessario)||0)-(Number(m.recebido)||0));
 function render(D){const c=D.config||{},f=D.frentes||[],ms=D.materiais||[];
 const p=f.length?Math.round(f.reduce((a,x)=>a+Math.max(0,Math.min(100,Number(x.pct)||0)),0)/f.length):0;

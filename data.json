@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-12T14:34:04.056852+00:00",
+ "atualizado": "2026-12-12T23:58:55.711299+00:00",
  "config": {
   "endereco": "R. Flamingos, 1820 - Centro, Arapongas - PR, 86700-150",
   "pix": "55.716.057/0001-83",
@@ -50,5 +50,83 @@
    "pct": 0
   }
  ],
- "materiais": []
+ "materiais": [
+  {
+   "nome": "Altar: chapa para pé 10x10 cm",
+   "espec": "Peças de chapa já cortadas em 10 cm x 10 cm.",
+   "unidade": "peças",
+   "necessario": 110.0,
+   "recebido": 0.0
+  },
+  {
+   "nome": "Altar: disco de corte para lixadeira grande",
+   "espec": "Disco de corte para lixadeira/esmerilhadeira grande.",
+   "unidade": "discos",
+   "necessario": 10.0,
+   "recebido": 0.0
+  },
+  {
+   "nome": "Altar: disco de corte para lixadeira pequena",
+   "espec": "Disco de corte para lixadeira/esmerilhadeira pequena.",
+   "unidade": "discos",
+   "necessario": 10.0,
+   "recebido": 0.0
+  },
+  {
+   "nome": "Altar: disco de policorte",
+   "espec": "Disco de corte para máquina policorte.",
+   "unidade": "discos",
+   "necessario": 10.0,
+   "recebido": 0.0
+  },
+  {
+   "nome": "Altar: barra de ferro U 3\"",
+   "espec": "Barra de ferro U de 3 polegadas, para a estrutura do altar.",
+   "unidade": "barras",
+   "necessario": 8.0,
+   "recebido": 0.0
+  },
+  {
+   "nome": "Altar: barra de ferro U 5\"",
+   "espec": "Barra de ferro U de 5 polegadas, para a estrutura do altar.",
+   "unidade": "barras",
+   "necessario": 11.0,
+   "recebido": 0.0
+  },
+  {
+   "nome": "Drywall: chapas",
+   "espec": "Conforme orçamento de drywall. Quantidade a confirmar.",
+   "unidade": "lote",
+   "necessario": 1.0,
+   "recebido": 0.0
+  },
+  {
+   "nome": "Drywall: fita para juntas",
+   "espec": "Fita telada ou fita de papel. Quantidade a confirmar.",
+   "unidade": "lote",
+   "necessario": 1.0,
+   "recebido": 0.0
+  },
+  {
+   "nome": "Drywall: guias",
+   "espec": "Conforme orçamento de drywall. Quantidade a confirmar.",
+   "unidade": "lote",
+   "necessario": 1.0,
+   "recebido": 0.0
+  },
+  {
+   "nome": "Drywall: massa para juntas",
+   "espec": "Conforme orçamento de drywall. Quantidade a confirmar.",
+   "unidade": "lote",
+   "necessario": 1.0,
+   "recebido": 0.0
+  },
+  {
+   "nome": "Drywall: montantes",
+   "espec": "Conforme orçamento de drywall. Quantidade a confirmar.",
+   "unidade": "lote",
+   "necessario": 1.0,
+   "recebido": 0.0
+  }
+ ]
 }

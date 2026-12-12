@@ -105,7 +105,7 @@ body{padding-bottom:0}section{display:block}
    <div class="card"><h3>Quero ser voluntário</h3><p class="muted">Cadastre seu nome, WhatsApp, habilidades e os dias em que pode ajudar.</p><a class="btn" id="btnCad" href="#" target="_blank" rel="noopener">Me cadastrar</a><p class="muted" id="cadHint" hidden>O formulário de cadastro abre em breve.</p></div>
    <div class="card"><h3>Quero contribuir</h3><p class="muted">Doe um material da lista ou contribua em dinheiro pelo PIX.</p><div class="row"><a class="btn" href="#materiais">Ver materiais</a><a class="btn sec" href="#doar">Doar em dinheiro</a></div></div>
    <div class="card"><h3>Ore pela nossa conquista</h3><p class="serif" style="margin:6px 0 0">Mesmo que não possa estar na obra, cubra esta semana em oração: pelos voluntários, pelos líderes, pela segurança de todos e pelo culto de inauguração.</p></div>
-   <div class="card"><h3>Convide alguém</h3><p class="muted">Mande o convite para um irmão ou amigo que também quer ajudar.</p><a class="btn" id="share" target="_blank" rel="noopener" style="background:var(--sun);color:#2e1f1b">Enviar no WhatsApp</a></div>
+   <div class="card"><h3>Convide mais um irmão</h3><p class="muted">Copie o link e mande no WhatsApp.</p><button class="sun" id="convite" style="width:100%;min-height:54px;font-size:18px">COPIAR LINK</button></div>
   </div>
   <h2>Progresso por frente</h2>
   <div class="bars" id="bars"><p class="muted">Carregando…</p></div>
@@ -136,7 +136,7 @@ function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clea
 const d=Math.round((alvo-hoje)/864e5),di=Math.round((ini-hoje)/864e5);
 $('#cd').textContent=di>0?`Começa em ${di} dia${di>1?'s':''} · inauguração dom 20/12, 18h30`:d>0?`Faltam ${d} dia${d>1?'s':''} · inauguração dom 20/12, 18h30`:d===0?'Hoje é a inauguração, 18h30!':'Obra entregue'}
 const msg=`*IRMÃOS À OBRA*\nJá somos mais de 100 irmãos reformando o novo templo da Igreja Nova Aliança (Rua Flamingos), de 14 a 20/12. Inauguração no culto de domingo, 20/12, às 18h30.\nVenha fazer parte! Cadastre-se, contribua e acompanhe a obra:\n${location.href.split('#')[0]}`;
-$('#share').href='https://wa.me/?text='+encodeURIComponent(msg);
+$('#convite').onclick=async()=>{const k='https://0501turbo-maker.github.io/IRM-OS-OBRA/';let ok=false;try{await navigator.clipboard.writeText(k);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=k;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(_){}}toast(ok?'Link copiado! Agora é só colar no WhatsApp.':'Link: '+k)};
 $('#pixCopy').onclick=async()=>{const k=$('#pix').textContent;let ok=false;try{await navigator.clipboard.writeText(k);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=k;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(_){}}toast(ok?'Chave PIX copiada! Cole no app do seu banco.':'Toque e segure a chave para copiar')};
 if(location.hash==='#doar'||location.hash==='#pix')setTimeout(()=>{$('#doar').scrollIntoView();$('#pixCopy').focus({preventScroll:true})},300);
 const falta=m=>Math.max(0,(Number(m.necessario)||0)-(Number(m.recebido)||0));

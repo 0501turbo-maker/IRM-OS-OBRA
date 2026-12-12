@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IRMÃOS À OBRA · Igreja Nova Aliança de Arapongas</title>
+<meta name="description" content="Reforma do novo templo da Igreja Nova Aliança de Arapongas. Acompanhe o andamento, veja os materiais que faltam, contribua e cadastre-se como voluntário.">
+<meta property="og:title" content="IRMÃOS À OBRA">
+<meta property="og:description" content="Já somos mais de 100 irmãos reformando o novo templo. Venha fazer parte!">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Mrs+Saint+Delafield&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4eedf,#1d1512);--ink:light-dark(#2e1f1b,#efe6d6);--mut:light-dark(#6e5f52,#b9a993);--line:light-dark(#e0d4bb,#3d302a);--card:light-dark(#fbf7ec,#281e1a);--olive:light-dark(#5e6531,#b3bf82);--navy:light-dark(#33415e,#aebbd9);--brick:light-dark(#2e1f1b,#ece6dd);--onb:light-dark(#fff,#2e1f1b);--brick2:light-dark(#6b4a3f,#d8c3b0);--brown:#2e1f1b;--cream:#ece6dd;--sun:#c9a24a;--ok:light-dark(#2f7d4a,#5cc07d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1;margin:0;text-transform:uppercase;letter-spacing:.01em}
+h2{font-size:40px;margin:32px 0 12px;color:var(--navy)}h3{font-size:24px}
+.script{margin-top:10px!important;font:400 clamp(30px,8vw,42px)/1 "Mrs Saint Delafield",cursive;color:var(--ink);margin:0}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:20px;line-height:1.3}
+a{color:var(--brick2)}
+button,.btn{font:600 15px/1 Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--brick);color:var(--onb);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+button.sec,.btn.sec{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button.sun{background:var(--sun);color:#1d1917}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input,select,textarea{font:16px Inter,sans-serif;width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+header{color:var(--ink);padding:26px 0 22px;border-bottom:1px solid var(--line)}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:clamp(46px,13vw,76px);color:var(--navy);letter-spacing:.01em;display:flex;align-items:center;gap:12px}header h1 svg{width:.9em;height:.9em;flex:none}
+footer{background:var(--brown);color:var(--cream);margin-top:40px;padding:22px 0;font-size:15px}footer a{color:var(--cream)}
+header p{margin:4px 0 0}
+.meter{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;margin-top:22px}
+.big{font:400 clamp(84px,24vw,150px)/.85 "Bebas Neue",Impact,sans-serif;color:var(--olive)}
+.track{height:16px;background:var(--line);border-radius:9px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--olive);border-radius:9px;transition:width .6s}
+.sub{font-size:15px;margin-top:8px;opacity:.95}
+header h1 svg{color:var(--ink)}#cd{background:var(--sun);color:#2e1f1b;font-weight:600;font-size:14px;padding:6px 12px;border-radius:20px}
+.meter .sub{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:19px}
+.bars{display:grid;gap:10px;margin-top:8px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:4px 10px;align-items:center}
+.bar .t{height:10px;background:var(--line);border-radius:5px;overflow:hidden;grid-column:1/-1}
+.bar .t i{display:block;height:100%;background:var(--olive)}
+.bar b{text-align:end;font:400 22px "Bebas Neue",sans-serif}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:12px}
+.muted{color:var(--mut);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:500}
+.chips input{position:absolute;opacity:0;width:1px}
+.chips span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:20px;cursor:pointer}
+.chips input:checked+span{background:var(--brick);color:var(--onb);border-color:var(--brick)}
+.chips input:focus-visible+span{outline:3px solid var(--sun)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;max-width:130px;text-align:center;padding:10px 2px 12px;font-size:13px;font-weight:600;color:var(--mut);text-decoration:none}
+nav a.on{color:var(--brick2);box-shadow:inset 0 3px 0 var(--brick2)}
+nav a[hidden]{display:none}
+section{display:none}section.on{display:block}
+.mat{display:grid;gap:6px}
+.mat .nums{display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.falta{font:400 26px/1 "Bebas Neue",sans-serif;color:var(--navy)}
+.done{color:var(--olive)}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.gal figure{flex:none;width:min(78vw,320px);margin:0;scroll-snap-align:start}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--line);display:block}
+.gal figcaption{font-size:14px;color:var(--mut);margin-top:4px}
+.note{background:light-dark(#fff6d6,#3a3115);border-radius:10px;padding:10px 12px;font-size:14px}
+.pix{font:600 18px Inter,sans-serif;word-break:break-all}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:start;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}
+dialog{border:0;border-radius:16px;padding:20px;width:min(94vw,520px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.adm{display:none}body.admin .adm{display:block}body.admin .adm.row,body.admin .adm.inl{display:flex}
+input[type=range]{padding:0;accent-color:var(--brick)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+body{padding-bottom:0}section{display:block}
+.upd{font-size:13px;color:var(--mut);margin-top:6px}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><h1><svg viewBox="0 0 40 36" aria-hidden="true"><path fill="currentColor" d="M21 2L39 34H11zM17 3L4 34H8L19 7z"/></svg>IRMÃOS À OBRA</h1><span id="cd" class="sub"></span></div>
+  <p class="script">um novo templo está nascendo</p><p class="serif">Reforma do novo templo · Igreja Nova Aliança de Arapongas</p>
+  <div class="meter">
+   <div class="big" id="pctAll">0%</div>
+   <div><div class="track"><i id="trkAll" style="width:0"></i></div><div class="sub" id="pctTxt">Progresso geral da reforma, 14 a 20 de dezembro</div><div class="upd" id="upd"></div></div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <section>
+  <h2>A obra</h2>
+  <blockquote id="verso" hidden class="serif" style="margin:0 0 14px;padding-left:14px;border-left:3px solid var(--sun);font-size:22px"></blockquote>
+  <p class="serif" style="font-size:24px;margin:0 0 8px"><b>Já somos mais de 100 irmãos.</b> Convide outros e faça parte!</p>
+  <p id="resumo">Entre os dias 14 e 20 de dezembro vamos reformar o novo templo na Rua Flamingos, para inaugurá-lo no culto de domingo, 20/12, às 18h30. O trabalho está dividido em frentes, cada uma com um líder. Escolha onde você pode servir, veja o que falta de material e acompanhe o andamento por aqui.</p>
+  <p class="muted" id="endereco"></p>
+  <div class="grid">
+   <div class="card"><h3>Quero ser voluntário</h3><p class="muted">Cadastre seu nome, WhatsApp, habilidades e os dias em que pode ajudar.</p><a class="btn" id="btnCad" href="#" target="_blank" rel="noopener">Me cadastrar</a><p class="muted" id="cadHint" hidden>O formulário de cadastro abre em breve.</p></div>
+   <div class="card"><h3>Quero contribuir</h3><p class="muted">Doe um material da lista ou contribua em dinheiro pelo PIX.</p><div class="row"><a class="btn" href="#materiais">Ver materiais</a><a class="btn sec" href="#doar">Doar em dinheiro</a></div></div>
+   <div class="card"><h3>Ore pela nossa conquista</h3><p class="serif" style="margin:6px 0 0">Mesmo que não possa estar na obra, cubra esta semana em oração: pelos voluntários, pelos líderes, pela segurança de todos e pelo culto de inauguração.</p></div>
+   <div class="card"><h3>Convide alguém</h3><p class="muted">Mande o convite para um irmão ou amigo que também quer ajudar.</p><a class="btn" id="share" target="_blank" rel="noopener" style="background:var(--sun);color:#2e1f1b">Enviar no WhatsApp</a></div>
+  </div>
+  <h2>Progresso por frente</h2>
+  <div class="bars" id="bars"><p class="muted">Carregando…</p></div>
+ </section>
+ <section id="materiais">
+  <h2>Materiais necessários</h2>
+  <p class="muted">Quando uma doação chega, ela é abatida da quantidade que falta. Para doar um item, fale com a coordenação.</p>
+  <div class="grid" id="matList"><p class="muted">Carregando…</p></div>
+ </section>
+ <section>
+  <h2 id="doar">Doação em dinheiro</h2>
+  <div class="card">
+   <p>Contribua com qualquer valor pelo PIX. Todo o recurso vai para a compra dos materiais da lista.</p>
+   <p class="muted" style="margin:0" id="pixNome">Chave PIX · CNPJ</p><p class="pix" id="pix">55.716.057/0001-83</p><button class="sun" id="pixCopy">Copiar chave PIX</button>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap"><b>Igreja Nova Aliança de Arapongas</b><br><span class="serif" style="font-size:18px">Uma Igreja Para Todas as Gerações</span><br>Cultos aos domingos, 9h30 e 18h30 · <a href="https://www.instagram.com/inaarapongas/" target="_blank" rel="noopener">@inaarapongas</a></div></footer>
+<div class="toast" id="toast"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtN=n=>Number(n||0).toLocaleString('pt-BR');
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
+{const now=new Date();const alvo=new Date(2026,11,20),ini=new Date(2026,11,14),hoje=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const d=Math.round((alvo-hoje)/864e5),di=Math.round((ini-hoje)/864e5);
+$('#cd').textContent=di>0?`Começa em ${di} dia${di>1?'s':''} · inauguração dom 20/12, 18h30`:d>0?`Faltam ${d} dia${d>1?'s':''} · inauguração dom 20/12, 18h30`:d===0?'Hoje é a inauguração, 18h30!':'Obra entregue'}
+const msg=`*IRMÃOS À OBRA*\nJá somos mais de 100 irmãos reformando o novo templo da Igreja Nova Aliança (Rua Flamingos), de 14 a 20/12. Inauguração no culto de domingo, 20/12, às 18h30.\nVenha fazer parte! Cadastre-se, contribua e acompanhe a obra:\n${location.href.split('#')[0]}`;
+$('#share').href='https://wa.me/?text='+encodeURIComponent(msg);
+$('#pixCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('#pix').textContent);toast('Chave PIX copiada')}catch(e){toast('Copie a chave: '+$('#pix').textContent)}};
+const falta=m=>Math.max(0,(Number(m.necessario)||0)-(Number(m.recebido)||0));
+function render(D){const c=D.config||{},f=D.frentes||[],ms=D.materiais||[];
+const p=f.length?Math.round(f.reduce((a,x)=>a+Math.max(0,Math.min(100,Number(x.pct)||0)),0)/f.length):0;
+$('#pctAll').textContent=p+'%';$('#trkAll').style.width=p+'%';if(f.length)$('#pctTxt').textContent=`Progresso geral · média de ${f.length} frentes`;
+if(D.atualizado){const t=new Date(D.atualizado);$('#upd').textContent='Atualizado em '+t.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+if(c.resumo)$('#resumo').textContent=c.resumo;
+if(c.versiculo){$('#verso').textContent=c.versiculo;$('#verso').hidden=false}
+const en=c.endereco||'R. Flamingos, 1820 - Centro, Arapongas - PR, 86700-150';const el=$('#endereco');el.textContent='Local: '+en+' · ';const a=document.createElement('a');a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(en);a.target='_blank';a.rel='noopener';a.textContent='Ver no mapa';el.appendChild(a);
+const fu=String(c.formUrl||'');if(fu.startsWith('https://'))$('#btnCad').href=fu;else{$('#btnCad').hidden=true;$('#cadHint').hidden=false}
+if(c.pix){$('#pix').textContent=c.pix;$('#pixNome').textContent='Chave PIX'+(c.pixNome?' · '+c.pixNome:'')}
+$('#bars').innerHTML=f.map(x=>`<div class="bar"><span>${esc(x.nome)}${x.lider?` <span class="muted">· ${esc(x.lider)}</span>`:''}</span><b>${Number(x.pct)||0}%</b><div class="t"><i style="width:${Number(x.pct)||0}%"></i></div></div>`).join('')||'<p class="muted">As frentes aparecem aqui em breve.</p>';
+const sm=[...ms].sort((a,b)=>(falta(a)===0)-(falta(b)===0)||String(a.nome).localeCompare(b.nome));
+$('#matList').innerHTML=sm.map(m=>{const fl=falta(m),nec=Number(m.necessario)||0,rec=Number(m.recebido)||0,pp=nec?Math.min(100,Math.round(rec/nec*100)):0;
+return `<div class="card mat"><div class="row" style="justify-content:space-between"><h3>${esc(m.nome)}</h3>${fl?`<span class="falta">faltam ${fmtN(fl)} ${esc(m.unidade||'')}</span>`:'<span class="falta done">completo</span>'}</div>${m.espec?`<p style="margin:0;font-size:15px">${esc(m.espec)}</p>`:''}<div class="bar"><div class="t"><i style="width:${pp}%"></i></div></div><div class="nums muted"><span>Precisamos: ${fmtN(nec)} ${esc(m.unidade||'')}</span><span>Recebido: ${fmtN(rec)}</span></div></div>`}).join('')||'<p class="muted">A lista de materiais está sendo montada.</p>'}
+fetch('data.json?'+Date.now()).then(r=>r.json()).then(render).catch(()=>{render({});$('#upd').textContent='Não foi possível carregar os dados agora.'});
+}
+</script>
+</body>
+</html>

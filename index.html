@@ -119,7 +119,8 @@ body{padding-bottom:0}section{display:block}
  </section>
  <section id="materiais">
   <h2>Materiais necessários</h2>
-  <p class="muted" style="font-size:17px">Marque os itens que você quer doar, escreva a quantidade e toque no botão amarelo para enviar sua proposta pelo WhatsApp. A quantidade que falta só diminui quando o material chega e o líder confirma.</p>
+  <p class="muted" style="font-size:17px">Marque os itens que você quer doar, escreva a quantidade, seu nome e telefone, e toque no botão amarelo. Um líder vai entrar em contato com você. A quantidade que falta só diminui quando o material chega e o líder confirma.</p>
+  <div class="card" id="okMsg" hidden style="border:2px solid var(--olive);margin-bottom:12px"><h3>Obrigado! Recebemos sua proposta.</h3><p style="margin:6px 0 0;font-size:17px">Um líder vai entrar em contato pelo telefone que você informou para combinar a entrega. Deus abençoe!</p></div>
   <div class="grid" id="matList"><p class="muted">Carregando…</p></div>
  </section>
  <section>
@@ -132,7 +133,7 @@ body{padding-bottom:0}section{display:block}
 </main>
 <div class="brado" aria-label="Nosso brado de vitória: IRMÃOS À OBRA, três vezes"><p class="script" style="margin:0 0 6px">nosso brado de vitória</p><b style="font-size:clamp(38px,10vw,64px);color:var(--navy)">IRMÃOS À OBRA!</b><b style="font-size:clamp(46px,12.5vw,80px);color:var(--olive)">IRMÃOS À OBRA!</b><b style="font-size:clamp(54px,15vw,100px);color:var(--ink)">IRMÃOS À OBRA!</b></div>
 <footer><div class="wrap"><b>Igreja Nova Aliança de Arapongas</b><br><span class="serif" style="font-size:18px">Uma Igreja Para Todas as Gerações</span><br>Cultos aos domingos, 9h30 e 18h30 · <a href="https://www.instagram.com/inaarapongas/" target="_blank" rel="noopener">@inaarapongas</a></div></footer>
-<div id="doarBar" hidden><div class="wrap"><input id="dNome" placeholder="Seu nome" autocomplete="name" aria-label="Seu nome"><button id="dEnviar">Enviar proposta de doação</button></div></div>
+<div id="doarBar" hidden><div class="wrap"><input id="dNome" placeholder="Seu nome" autocomplete="name" aria-label="Seu nome"><input id="dTel" placeholder="Seu telefone (WhatsApp)" inputmode="tel" autocomplete="tel" aria-label="Seu telefone"><button id="dEnviar">Enviar proposta de doação</button></div></div>
 <div class="toast" id="toast"></div>
 <script>
 {
@@ -163,11 +164,17 @@ MATS=sm;$('#matList').innerHTML=sm.map((m,i)=>{const fl=falta(m),nec=Number(m.ne
 return `<div class="card mat"><div class="row" style="justify-content:space-between"><h3>${esc(m.nome)}</h3>${fl?`<span class="falta">faltam ${fmtN(fl)} ${esc(m.unidade||'')}</span>`:'<span class="falta done">completo</span>'}</div>${m.espec?`<p style="margin:0;font-size:15px">${esc(m.espec)}</p>`:''}<div class="bar"><div class="t"><i style="width:${pp}%"></i></div></div><div class="nums muted"><span>Precisamos: ${fmtN(nec)} ${esc(m.unidade||'')}</span><span>Recebido: ${fmtN(rec)}</span></div>${fl?`<label class="pick"><input type="checkbox" data-pick="${i}">Quero doar este item</label><input class="qty" type="number" inputmode="decimal" min="0" step="any" data-q="${i}" placeholder="Quantidade (${esc(m.unidade||'unidades')})" aria-label="Quantidade de ${esc(m.nome)}" hidden>`:''}</div>`}).join('')||'<p class="muted">A lista de materiais está sendo montada.</p>'}
 let MATS=[],WA='';
 function picks(){return [...document.querySelectorAll('[data-pick]:checked')].map(c=>{const i=+c.dataset.pick;return{m:MATS[i],q:(document.querySelector(`[data-q="${i}"]`)||{}).value||''}})}
-function updBar(){const n=picks().length;$('#doarBar').hidden=!n;$('#dEnviar').textContent=n?`Enviar proposta de doação (${n} ${n>1?'itens':'item'})`:'';document.body.style.paddingBottom=n?'150px':''}
+function updBar(){const n=picks().length;$('#doarBar').hidden=!n;$('#dEnviar').textContent=n?`Enviar proposta de doação (${n} ${n>1?'itens':'item'})`:'';document.body.style.paddingBottom=n?'210px':''}
 $('#matList').addEventListener('change',e=>{const c=e.target.closest('[data-pick]');if(c){const q=document.querySelector(`[data-q="${c.dataset.pick}"]`);if(q){q.hidden=!c.checked;if(c.checked)q.focus()}}updBar()});
-$('#dEnviar').onclick=()=>{const ps=picks();if(!ps.length)return;const nome=$('#dNome').value.trim();
-const msg='*IRMÃOS À OBRA · proposta de doação*\n'+(nome?'Nome: '+nome+'\n':'')+'Quero doar:\n'+ps.map(p=>'• '+p.m.nome+': '+(p.q?p.q+' '+(p.m.unidade||''):'quantidade a combinar')).join('\n');
-let n=WA.replace(/\D/g,'');if(n&&n.length<=11)n='55'+n;location.href='https://wa.me/'+(n||'')+'?text='+encodeURIComponent(msg)};
+$('#dEnviar').onclick=async()=>{const ps=picks();if(!ps.length)return;const nome=$('#dNome').value.trim(),tel=$('#dTel').value.trim();
+if(!nome){toast('Escreva seu nome');$('#dNome').focus();return}if(tel.replace(/\D/g,'').length<10){toast('Escreva seu telefone com DDD');$('#dTel').focus();return}
+const itens=ps.map(p=>p.m.nome+': '+(p.q?p.q+' '+(p.m.unidade||''):'quantidade a combinar')).join('\n');
+const b=$('#dEnviar');b.disabled=true;b.textContent='Enviando…';
+const f=new URLSearchParams({'entry.267096273':nome,'entry.681341356':tel,'entry.248614533':itens});
+try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLSffAsk0QvejRAPxwMg0kZIsWhJhbMSVf-nFPe4DPuBHIx_2yw/formResponse',{method:'POST',mode:'no-cors',body:f});
+for(const c of document.querySelectorAll('[data-pick]:checked'))c.checked=false;for(const q of document.querySelectorAll('[data-q]')){q.value='';q.hidden=true}
+b.disabled=false;updBar();$('#okMsg').hidden=false;$('#okMsg').scrollIntoView({block:'center'})}
+catch(e){b.disabled=false;updBar();toast('Não foi possível enviar. Verifique a internet e tente de novo.')}};
 fetch('data.json?'+Date.now()).then(r=>r.json()).then(render).catch(()=>{render({});$('#upd').textContent='Não foi possível carregar os dados agora.'});
 }
 </script>

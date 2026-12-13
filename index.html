@@ -81,6 +81,13 @@ input[type=range]{padding:0;accent-color:var(--brick)}
 body{padding-bottom:0}section{display:block}
 .upd{font-size:13px;color:var(--mut);margin-top:6px}
 .brado{text-align:center;padding:48px 16px 8px;margin-top:24px;border-top:1px solid var(--line)}.brado b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:.95;letter-spacing:.01em}
+.pick{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;font-weight:600;font-size:17px;cursor:pointer;margin-top:6px}
+.pick input{width:28px;height:28px;accent-color:var(--olive);flex:none}
+.pick:has(input:checked){border-color:var(--olive);background:light-dark(#eef0dc,#2b2d1a)}
+.qty{font-size:18px;margin-top:6px}
+#doarBar{position:fixed;left:0;right:0;bottom:0;background:var(--brown);color:var(--cream);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:8;box-shadow:0 -4px 16px rgba(0,0,0,.25)}
+#doarBar .wrap{display:grid;gap:8px;padding:0}#doarBar input{background:#fff;color:#2e1f1b;border:0}
+#doarBar button{background:var(--sun);color:#2e1f1b;min-height:56px;font-size:18px;width:100%}
 </style>
 </head>
 <body>
@@ -112,7 +119,7 @@ body{padding-bottom:0}section{display:block}
  </section>
  <section id="materiais">
   <h2>Materiais necessários</h2>
-  <p class="muted">Quando uma doação chega, ela é abatida da quantidade que falta. Para doar um item, fale com a coordenação.</p>
+  <p class="muted" style="font-size:17px">Marque os itens que você quer doar, escreva a quantidade e toque no botão amarelo para enviar sua proposta pelo WhatsApp. A quantidade que falta só diminui quando o material chega e o líder confirma.</p>
   <div class="grid" id="matList"><p class="muted">Carregando…</p></div>
  </section>
  <section>
@@ -125,6 +132,7 @@ body{padding-bottom:0}section{display:block}
 </main>
 <div class="brado" aria-label="Nosso brado de vitória: IRMÃOS À OBRA, três vezes"><p class="script" style="margin:0 0 6px">nosso brado de vitória</p><b style="font-size:clamp(38px,10vw,64px);color:var(--navy)">IRMÃOS À OBRA!</b><b style="font-size:clamp(46px,12.5vw,80px);color:var(--olive)">IRMÃOS À OBRA!</b><b style="font-size:clamp(54px,15vw,100px);color:var(--ink)">IRMÃOS À OBRA!</b></div>
 <footer><div class="wrap"><b>Igreja Nova Aliança de Arapongas</b><br><span class="serif" style="font-size:18px">Uma Igreja Para Todas as Gerações</span><br>Cultos aos domingos, 9h30 e 18h30 · <a href="https://www.instagram.com/inaarapongas/" target="_blank" rel="noopener">@inaarapongas</a></div></footer>
+<div id="doarBar" hidden><div class="wrap"><input id="dNome" placeholder="Seu nome" autocomplete="name" aria-label="Seu nome"><button id="dEnviar">Enviar proposta de doação</button></div></div>
 <div class="toast" id="toast"></div>
 <script>
 {
@@ -140,7 +148,7 @@ $('#convite').onclick=async()=>{const k='https://0501turbo-maker.github.io/IRM-O
 $('#pixCopy').onclick=async()=>{const k=$('#pix').textContent;let ok=false;try{await navigator.clipboard.writeText(k);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=k;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(_){}}toast(ok?'Chave PIX copiada! Cole no app do seu banco.':'Toque e segure a chave para copiar')};
 if(location.hash==='#doar'||location.hash==='#pix')setTimeout(()=>{$('#doar').scrollIntoView();$('#pixCopy').focus({preventScroll:true})},300);
 const falta=m=>Math.max(0,(Number(m.necessario)||0)-(Number(m.recebido)||0));
-function render(D){const c=D.config||{},f=D.frentes||[],ms=D.materiais||[];
+function render(D){const c=D.config||{};WA=String(c.whatsapp||''),f=D.frentes||[],ms=D.materiais||[];
 const p=f.length?Math.round(f.reduce((a,x)=>a+Math.max(0,Math.min(100,Number(x.pct)||0)),0)/f.length):0;
 $('#pctAll').textContent=p+'%';$('#trkAll').style.width=p+'%';if(f.length)$('#pctTxt').textContent=`Progresso geral · média de ${f.length} frentes`;
 if(D.atualizado){const t=new Date(D.atualizado);$('#upd').textContent='Atualizado em '+t.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
@@ -151,8 +159,15 @@ const fu=String(c.formUrl||'');if(fu.startsWith('https://'))$('#btnCad').href=fu
 if(c.pix){$('#pix').textContent=c.pix;$('#pixNome').textContent='Chave PIX'+(c.pixNome?' · '+c.pixNome:'')}
 $('#bars').innerHTML=f.map(x=>`<div class="bar"><span>${esc(x.nome)}${x.lider?` <span class="muted">· ${esc(x.lider)}</span>`:''}</span><b>${Number(x.pct)||0}%</b><div class="t"><i style="width:${Number(x.pct)||0}%"></i></div></div>`).join('')||'<p class="muted">As frentes aparecem aqui em breve.</p>';
 const sm=[...ms].sort((a,b)=>(falta(a)===0)-(falta(b)===0)||String(a.nome).localeCompare(b.nome));
-$('#matList').innerHTML=sm.map(m=>{const fl=falta(m),nec=Number(m.necessario)||0,rec=Number(m.recebido)||0,pp=nec?Math.min(100,Math.round(rec/nec*100)):0;
-return `<div class="card mat"><div class="row" style="justify-content:space-between"><h3>${esc(m.nome)}</h3>${fl?`<span class="falta">faltam ${fmtN(fl)} ${esc(m.unidade||'')}</span>`:'<span class="falta done">completo</span>'}</div>${m.espec?`<p style="margin:0;font-size:15px">${esc(m.espec)}</p>`:''}<div class="bar"><div class="t"><i style="width:${pp}%"></i></div></div><div class="nums muted"><span>Precisamos: ${fmtN(nec)} ${esc(m.unidade||'')}</span><span>Recebido: ${fmtN(rec)}</span></div></div>`}).join('')||'<p class="muted">A lista de materiais está sendo montada.</p>'}
+MATS=sm;$('#matList').innerHTML=sm.map((m,i)=>{const fl=falta(m),nec=Number(m.necessario)||0,rec=Number(m.recebido)||0,pp=nec?Math.min(100,Math.round(rec/nec*100)):0;
+return `<div class="card mat"><div class="row" style="justify-content:space-between"><h3>${esc(m.nome)}</h3>${fl?`<span class="falta">faltam ${fmtN(fl)} ${esc(m.unidade||'')}</span>`:'<span class="falta done">completo</span>'}</div>${m.espec?`<p style="margin:0;font-size:15px">${esc(m.espec)}</p>`:''}<div class="bar"><div class="t"><i style="width:${pp}%"></i></div></div><div class="nums muted"><span>Precisamos: ${fmtN(nec)} ${esc(m.unidade||'')}</span><span>Recebido: ${fmtN(rec)}</span></div>${fl?`<label class="pick"><input type="checkbox" data-pick="${i}">Quero doar este item</label><input class="qty" type="number" inputmode="decimal" min="0" step="any" data-q="${i}" placeholder="Quantidade (${esc(m.unidade||'unidades')})" aria-label="Quantidade de ${esc(m.nome)}" hidden>`:''}</div>`}).join('')||'<p class="muted">A lista de materiais está sendo montada.</p>'}
+let MATS=[],WA='';
+function picks(){return [...document.querySelectorAll('[data-pick]:checked')].map(c=>{const i=+c.dataset.pick;return{m:MATS[i],q:(document.querySelector(`[data-q="${i}"]`)||{}).value||''}})}
+function updBar(){const n=picks().length;$('#doarBar').hidden=!n;$('#dEnviar').textContent=n?`Enviar proposta de doação (${n} ${n>1?'itens':'item'})`:'';document.body.style.paddingBottom=n?'150px':''}
+$('#matList').addEventListener('change',e=>{const c=e.target.closest('[data-pick]');if(c){const q=document.querySelector(`[data-q="${c.dataset.pick}"]`);if(q){q.hidden=!c.checked;if(c.checked)q.focus()}}updBar()});
+$('#dEnviar').onclick=()=>{const ps=picks();if(!ps.length)return;const nome=$('#dNome').value.trim();
+const msg='*IRMÃOS À OBRA · proposta de doação*\n'+(nome?'Nome: '+nome+'\n':'')+'Quero doar:\n'+ps.map(p=>'• '+p.m.nome+': '+(p.q?p.q+' '+(p.m.unidade||''):'quantidade a combinar')).join('\n');
+let n=WA.replace(/\D/g,'');if(n&&n.length<=11)n='55'+n;location.href='https://wa.me/'+(n||'')+'?text='+encodeURIComponent(msg)};
 fetch('data.json?'+Date.now()).then(r=>r.json()).then(render).catch(()=>{render({});$('#upd').textContent='Não foi possível carregar os dados agora.'});
 }
 </script>

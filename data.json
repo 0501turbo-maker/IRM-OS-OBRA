@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-15T13:16:52.672756+00:00",
+ "atualizado": "2026-12-15T13:22:44.083033+00:00",
  "config": {
   "endereco": "R. Flamingos, 1820 - Centro, Arapongas - PR, 86700-150",
   "pix": "55.716.057/0001-83",
@@ -11,23 +11,65 @@
  },
  "frentes": [
   {
-   "id": "mestre-de-obra",
-   "nome": "Mestre de obra e construção civil",
+   "id": "projetos",
+   "nome": "Projetos",
+   "lider": "Evandro",
+   "pct": 0,
+   "agenda": ""
+  },
+  {
+   "id": "pedreiro",
+   "nome": "Pedreiro",
+   "lider": "Michel",
+   "pct": 0,
+   "agenda": ""
+  },
+  {
+   "id": "vidracaria",
+   "nome": "Vidraçaria e esquadrias",
+   "lider": "Vitor",
+   "pct": 0,
+   "agenda": ""
+  },
+  {
+   "id": "logistica",
+   "nome": "Logística",
+   "lider": "Pr. Fabiano",
+   "pct": 0,
+   "agenda": ""
+  },
+  {
+   "id": "pintura",
+   "nome": "Pintura e restauração",
+   "lider": "Lion",
+   "pct": 0,
+   "agenda": ""
+  },
+  {
+   "id": "compras",
+   "nome": "Compras",
+   "lider": "Pr. Diego",
+   "pct": 0,
+   "agenda": ""
+  },
+  {
+   "id": "metalurgica",
+   "nome": "Metalúrgica",
+   "lider": "Anderson Lopes",
+   "pct": 0,
+   "agenda": ""
+  },
+  {
+   "id": "drywall",
+   "nome": "Drywall",
    "lider": "",
    "pct": 0,
    "agenda": ""
   },
   {
-   "id": "demolicao",
-   "nome": "Demolição e descarte",
-   "lider": "",
-   "pct": 0,
-   "agenda": ""
-  },
-  {
-   "id": "eletrica",
-   "nome": "Elétrica",
-   "lider": "",
+   "id": "som",
+   "nome": "Som e iluminação",
+   "lider": "Keber e Gustavo",
    "pct": 0,
    "agenda": ""
   },
@@ -39,29 +81,29 @@
    "agenda": ""
   },
   {
-   "id": "pintura",
-   "nome": "Pintura",
+   "id": "limpeza",
+   "nome": "Limpeza",
+   "lider": "",
+   "pct": 0,
+   "agenda": ""
+  },
+  {
+   "id": "eletrica",
+   "nome": "Elétrica",
+   "lider": "Isac",
+   "pct": 0,
+   "agenda": ""
+  },
+  {
+   "id": "demolicao",
+   "nome": "Demolição e descarte",
    "lider": "",
    "pct": 0,
    "agenda": ""
   },
   {
    "id": "moveis",
-   "nome": "Montagem de móveis",
-   "lider": "",
-   "pct": 0,
-   "agenda": ""
-  },
-  {
-   "id": "design",
-   "nome": "Design de interiores",
-   "lider": "",
-   "pct": 0,
-   "agenda": ""
-  },
-  {
-   "id": "limpeza",
-   "nome": "Limpeza",
+   "nome": "Marcenaria e montagem de móveis",
    "lider": "",
    "pct": 0,
    "agenda": ""

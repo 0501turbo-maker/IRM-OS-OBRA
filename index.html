@@ -38,6 +38,8 @@ header p{margin:4px 0 0}
 header h1 svg{color:var(--ink)}#cd{background:var(--sun);color:#2e1f1b;font-weight:600;font-size:14px;padding:6px 12px;border-radius:20px}
 .meter .sub{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:19px}
 .bars{display:grid;gap:10px;margin-top:8px}
+.fr:target,.fr.hl{border:3px solid var(--olive);box-shadow:0 0 0 4px rgba(94,101,49,.15)}
+.fr{scroll-margin-top:16px}
 .bar{display:grid;grid-template-columns:minmax(0,1fr) 3.2em;gap:4px 10px;align-items:center}
 .bar .t{height:10px;background:var(--line);border-radius:5px;overflow:hidden;grid-column:1/-1}
 .bar .t i{display:block;height:100%;background:var(--olive)}
@@ -134,6 +136,11 @@ body{padding-bottom:0}section{display:block}
    <p>Contribua com qualquer valor pelo PIX. Todo o recurso vai para a compra dos materiais da lista.</p>
    <p class="muted" style="margin:0" id="pixNome">Chave PIX · CNPJ</p><p class="pix" id="pix" style="user-select:all;font-size:24px">55.716.057/0001-83</p><button class="sun" id="pixCopy" style="width:100%;min-height:54px;font-size:18px">COPIAR CHAVE PIX</button>
   </div>
+  <h2 id="contato">Dúvidas e doações</h2>
+  <div class="card">
+   <p style="margin-top:0">Fale com os pastores pelo WhatsApp:</p>
+   <div class="row"><a class="btn" href="https://wa.me/5543998050044" target="_blank" rel="noopener">Pr. Diego · (43) 99805-0044</a><a class="btn" href="https://wa.me/5543988048626" target="_blank" rel="noopener">Pr. Fabiano · (43) 98804-8626</a></div>
+  </div>
  </section>
 </main>
 <div class="brado" aria-label="Nosso brado de vitória: IRMÃOS À OBRA, três vezes"><p class="script" style="margin:0 0 6px">nosso brado de vitória</p><b style="font-size:clamp(38px,10vw,64px);color:var(--navy)">IRMÃOS À OBRA!</b><b style="font-size:clamp(46px,12.5vw,80px);color:var(--olive)">IRMÃOS À OBRA!</b><b style="font-size:clamp(54px,15vw,100px);color:var(--ink)">IRMÃOS À OBRA!</b></div>
@@ -163,7 +170,8 @@ if(c.versiculo){$('#verso').textContent=c.versiculo;$('#verso').hidden=false}
 const en=c.endereco||'R. Flamingos, 1820 - Centro, Arapongas - PR, 86700-150';const el=$('#endereco');el.textContent='Local: '+en+' · ';const a=document.createElement('a');a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(en);a.target='_blank';a.rel='noopener';a.textContent='Ver no mapa';el.appendChild(a);
 const fu=String(c.formUrl||'');if(fu.startsWith('https://'))$('#btnCad').href=fu;else{$('#btnCad').hidden=true;$('#cadHint').hidden=false}
 if(c.pix){$('#pix').textContent=c.pix;$('#pixNome').textContent='Chave PIX'+(c.pixNome?' · '+c.pixNome:'')}
-$('#horList').innerHTML=f.map(x=>`<div class="card"><h3>${esc(x.nome)}</h3>${x.lider?`<p class="muted" style="margin:2px 0 6px">Líder: ${esc(x.lider)}</p>`:''}<p style="margin:6px 0 0;font-size:17px;white-space:pre-line">${x.agenda?esc(x.agenda):'<span class="muted">Horários a definir</span>'}</p></div>`).join('')||'<p class="muted">Os horários aparecem aqui em breve.</p>';
+$('#horList').innerHTML=f.map(x=>`<div class="card fr"${x.id?` id="f-${esc(x.id)}"`:''}><h3>${esc(x.nome)}</h3>${x.lider?`<p class="muted" style="margin:2px 0 6px">Líder: ${esc(x.lider)}</p>`:''}<p style="margin:6px 0 0;font-size:17px;white-space:pre-line">${x.agenda?esc(x.agenda):'<span class="muted">Horários a definir</span>'}</p></div>`).join('')||'<p class="muted">Os horários aparecem aqui em breve.</p>';
+if(/^#f-/.test(location.hash)){const t=document.getElementById(location.hash.slice(1));if(t){t.classList.add('hl');setTimeout(()=>t.scrollIntoView({block:'start'}),50)}}
 $('#bars').innerHTML=f.map(x=>`<div class="bar"><span>${esc(x.nome)}${x.lider?` <span class="muted">· ${esc(x.lider)}</span>`:''}</span><b>${Number(x.pct)||0}%</b><div class="t"><i style="width:${Number(x.pct)||0}%"></i></div></div>`).join('')||'<p class="muted">As frentes aparecem aqui em breve.</p>';
 const sm=[...ms].sort((a,b)=>(falta(a)===0)-(falta(b)===0)||String(a.nome).localeCompare(b.nome));
 MATS=sm;$('#matList').innerHTML=sm.map((m,i)=>{const fl=falta(m),nec=Number(m.necessario)||0,rec=Number(m.recebido)||0,pp=nec?Math.min(100,Math.round(rec/nec*100)):0;

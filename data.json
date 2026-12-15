@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-15T13:05:42.408180+00:00",
+ "atualizado": "2026-12-15T13:16:52.672756+00:00",
  "config": {
   "endereco": "R. Flamingos, 1820 - Centro, Arapongas - PR, 86700-150",
   "pix": "55.716.057/0001-83",
@@ -11,48 +11,56 @@
  },
  "frentes": [
   {
+   "id": "mestre-de-obra",
    "nome": "Mestre de obra e construção civil",
    "lider": "",
    "pct": 0,
    "agenda": ""
   },
   {
+   "id": "demolicao",
    "nome": "Demolição e descarte",
    "lider": "",
    "pct": 0,
    "agenda": ""
   },
   {
+   "id": "eletrica",
    "nome": "Elétrica",
    "lider": "",
    "pct": 0,
    "agenda": ""
   },
   {
+   "id": "hidraulica",
    "nome": "Hidráulica",
    "lider": "",
    "pct": 0,
    "agenda": ""
   },
   {
+   "id": "pintura",
    "nome": "Pintura",
    "lider": "",
    "pct": 0,
    "agenda": ""
   },
   {
+   "id": "moveis",
    "nome": "Montagem de móveis",
    "lider": "",
    "pct": 0,
    "agenda": ""
   },
   {
+   "id": "design",
    "nome": "Design de interiores",
    "lider": "",
    "pct": 0,
    "agenda": ""
   },
   {
+   "id": "limpeza",
    "nome": "Limpeza",
    "lider": "",
    "pct": 0,

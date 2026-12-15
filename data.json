@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-15T13:22:44.083033+00:00",
+ "atualizado": "2026-12-15T14:22:25.789721+00:00",
  "config": {
   "endereco": "R. Flamingos, 1820 - Centro, Arapongas - PR, 86700-150",
   "pix": "55.716.057/0001-83",
@@ -15,98 +15,112 @@
    "nome": "Projetos",
    "lider": "Evandro",
    "pct": 0,
-   "agenda": ""
+   "agenda": "",
+   "fone": ""
   },
   {
    "id": "pedreiro",
    "nome": "Pedreiro",
    "lider": "Michel",
    "pct": 0,
-   "agenda": ""
+   "agenda": "",
+   "fone": ""
   },
   {
    "id": "vidracaria",
    "nome": "Vidraçaria e esquadrias",
    "lider": "Vitor",
    "pct": 0,
-   "agenda": ""
+   "agenda": "",
+   "fone": ""
   },
   {
    "id": "logistica",
    "nome": "Logística",
    "lider": "Pr. Fabiano",
    "pct": 0,
-   "agenda": ""
+   "agenda": "",
+   "fone": ""
   },
   {
    "id": "pintura",
    "nome": "Pintura e restauração",
    "lider": "Lion",
    "pct": 0,
-   "agenda": ""
+   "agenda": "",
+   "fone": ""
   },
   {
    "id": "compras",
    "nome": "Compras",
    "lider": "Pr. Diego",
    "pct": 0,
-   "agenda": ""
+   "agenda": "",
+   "fone": ""
   },
   {
    "id": "metalurgica",
    "nome": "Metalúrgica",
    "lider": "Anderson Lopes",
    "pct": 0,
-   "agenda": ""
+   "agenda": "",
+   "fone": ""
   },
   {
    "id": "drywall",
    "nome": "Drywall",
    "lider": "",
    "pct": 0,
-   "agenda": ""
+   "agenda": "",
+   "fone": ""
   },
   {
    "id": "som",
    "nome": "Som e iluminação",
    "lider": "Kleber e Gustavo",
    "pct": 0,
-   "agenda": ""
+   "agenda": "",
+   "fone": ""
   },
   {
    "id": "hidraulica",
    "nome": "Hidráulica",
    "lider": "",
    "pct": 0,
-   "agenda": ""
+   "agenda": "",
+   "fone": ""
   },
   {
    "id": "limpeza",
    "nome": "Limpeza",
    "lider": "",
    "pct": 0,
-   "agenda": ""
+   "agenda": "",
+   "fone": ""
   },
   {
    "id": "eletrica",
    "nome": "Elétrica",
    "lider": "Isac",
    "pct": 0,
-   "agenda": ""
+   "agenda": "",
+   "fone": ""
   },
   {
    "id": "demolicao",
    "nome": "Demolição e descarte",
    "lider": "",
    "pct": 0,
-   "agenda": ""
+   "agenda": "",
+   "fone": ""
   },
   {
    "id": "moveis",
    "nome": "Marcenaria e montagem de móveis",
    "lider": "",
    "pct": 0,
-   "agenda": ""
+   "agenda": "",
+   "fone": ""
   }
  ],
  "materiais": [

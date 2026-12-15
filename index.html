@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<script>(function(){function go(){var h=location.hash;if(/^#f-/.test(h))location.replace("agenda.html#"+h.slice(3));else if(h==="#materiais")location.replace("lista.html")}go();addEventListener("hashchange",go);addEventListener("pageshow",go)})()</script>
+<script>(function(){function go(){var h=location.hash;if(/^#f-/.test(h))location.replace("agenda.html#"+h.slice(3));else if(h==="#doar"||h==="#pix")location.replace("pix.html");else if(h==="#materiais")location.replace("lista.html")}go();addEventListener("hashchange",go);addEventListener("pageshow",go)})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IRMÃOS À OBRA · Igreja Nova Aliança de Arapongas</title>
 <meta name="description" content="Reforma do novo templo da Igreja Nova Aliança de Arapongas. Acompanhe o andamento, veja os materiais que faltam, contribua e cadastre-se como voluntário.">
@@ -113,7 +113,7 @@ body{padding-bottom:0}section{display:block}
   <p class="muted" id="endereco"></p>
   <div class="grid">
    <div class="card"><h3>Quero ser voluntário</h3><p class="muted">Cadastre seu nome, WhatsApp, habilidades e os dias em que pode ajudar.</p><div class="row"><a class="btn" id="btnCad" href="#" target="_blank" rel="noopener">Me cadastrar</a><a class="btn sec" href="#horarios">Ver horários</a></div><p class="muted" id="cadHint" hidden>O formulário de cadastro abre em breve.</p></div>
-   <div class="card"><h3>Quero contribuir</h3><p class="muted">Doe um material da lista ou contribua em dinheiro pelo PIX.</p><div class="row"><a class="btn" href="#lista">Ver materiais</a><a class="btn sec" href="#doar">Doar em dinheiro</a></div></div>
+   <div class="card"><h3>Quero contribuir</h3><p class="muted">Doe um material da lista ou contribua em dinheiro pelo PIX.</p><div class="row"><a class="btn" href="#lista">Ver materiais</a><a class="btn sec" href="#pix-a">Doar em dinheiro</a></div></div>
    <div class="card"><h3>Ore pela nossa conquista</h3><p class="serif" style="margin:6px 0 0">Mesmo que não possa estar na obra, cubra esta semana em oração: pelos voluntários, pelos líderes, pela segurança de todos e pelo culto de inauguração.</p></div>
    <div class="card"><h3>Convide mais um irmão</h3><p class="muted">Copie o link e mande no WhatsApp.</p><button class="sun" id="convite" style="width:100%;min-height:54px;font-size:18px">COPIAR LINK</button></div>
   </div>

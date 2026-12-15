@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIX · IRMÃOS À OBRA</title>
+<meta property="og:title" content="IRMÃOS À OBRA · PIX da obra"><meta property="og:description" content="Contribua com a reforma do novo templo pelo PIX.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Mrs+Saint+Delafield&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f3eee2;--paper:#ebe4d3;--brown:#2f201d;--olive:#9da56d;--olive-d:#565b30;--navy:#3b4868;--ink:#3a2c27}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#d9d0bd}
+body{font-family:"Work Sans",sans-serif;color:var(--ink);max-width:520px;margin:0 auto;min-height:100vh;background:var(--cream);position:relative;padding:30px 24px 40px}
+body::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;mix-blend-mode:multiply;background:url(grain.png);background-size:113px}
+body>*{position:relative}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{width:34px;height:27px}
+.kicker{font-size:11px;letter-spacing:2.4px;text-transform:uppercase;font-weight:500}
+.script{font-family:"Mrs Saint Delafield",cursive;font-size:44px;line-height:1;color:var(--brown);margin-top:10px}
+h1{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(44px,13vw,60px);line-height:.9;margin-top:2px}
+.navy{color:var(--navy)}.olive{color:var(--olive)}
+.upd{font-size:13px;line-height:1.5;margin-top:6px}
+.g{font-family:"Bebas Neue",sans-serif;font-size:26px;color:var(--olive-d);margin:22px 0 2px;border-bottom:1.5px solid var(--brown)}
+table{width:100%;border-collapse:collapse}
+td{font-size:15px;line-height:1.35;padding:9px 0;border-bottom:1px dotted rgba(47,32,29,.4);vertical-align:top}
+td span{font-size:13px;color:#6e5a4c}
+td.q{text-align:right;white-space:nowrap;font-family:"Bebas Neue",sans-serif;font-size:22px;color:var(--navy);padding-left:12px}
+td.ok{color:var(--olive-d)}
+.how{background:var(--paper);padding:14px 16px;margin-top:24px;font-size:15px;line-height:1.5}
+.how b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:24px;color:var(--brown);display:block}
+.wa{display:block;margin-top:10px;background:var(--brown);color:var(--cream);text-decoration:none;text-align:center;font-family:"Bebas Neue",sans-serif;font-size:22px;letter-spacing:.5px;padding:12px 10px 9px;border-radius:8px}
+.ft{text-align:center;font-family:"Bebas Neue",sans-serif;font-size:24px;color:var(--brown);margin-top:28px}
+.card{background:#fbf9f3;box-shadow:0 3px 10px rgba(0,0,0,.15);padding:20px 18px;margin-top:22px;text-align:center}
+.lbl{font-size:12px;letter-spacing:2.2px;text-transform:uppercase;font-weight:500}
+.key{font-family:"Bebas Neue",sans-serif;font-size:clamp(34px,11vw,46px);color:var(--navy);margin:6px 0 2px;user-select:all;letter-spacing:.5px}
+.copy{display:block;width:100%;border:0;cursor:pointer;background:#c6a35b;color:var(--brown);font-family:"Bebas Neue",sans-serif;font-size:26px;letter-spacing:.5px;padding:16px 10px 12px;border-radius:8px;margin-top:14px}
+.copy:focus-visible,.wa:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.txt{font-size:16px;line-height:1.55;margin-top:14px}
+.ok{font-size:15px;color:var(--olive-d);font-weight:700;margin-top:10px;min-height:22px}
+</style></head><body>
+<div class="top"><svg class="logo" viewBox="0 0 100 80" aria-hidden="true"><polygon points="38,0 0,80 62,80" fill="#2f201d"/><polygon points="50,0 63,0 100,80 74,80" fill="#2f201d"/></svg><div class="kicker">Igreja Nova Aliança · Arapongas</div></div>
+<div class="script">contribua</div>
+<h1><span class="navy">DOE PELO</span> <span class="olive">PIX</span></h1>
+<p class="txt">Qualquer valor ajuda. Todo o recurso vai para a compra dos materiais da reforma do novo templo. Contribua e ore pela nossa conquista!</p>
+<div class="card">
+<div class="lbl">Chave PIX · CNPJ</div>
+<div class="key" id="key">55.716.057/0001-83</div>
+<div class="lbl" style="letter-spacing:1px;text-transform:none;font-size:13px">Igreja Nova Aliança de Arapongas</div>
+<button class="copy" id="copy">COPIAR CHAVE PIX</button>
+<p class="ok" id="ok" aria-live="polite"></p>
+<p style="font-size:14px;line-height:1.5;color:#6e5a4c">Depois de copiar, abra o app do seu banco, escolha PIX, cole a chave e informe o valor.</p>
+</div>
+<div class="how"><b>DÚVIDAS</b>Fale com os pastores pelo WhatsApp:
+<a class="wa" href="https://wa.me/5543998050044" target="_blank" rel="noopener">Pr. Diego · (43) 99805-0044</a>
+<a class="wa" href="https://wa.me/5543988048626" target="_blank" rel="noopener">Pr. Fabiano · (43) 98804-8626</a></div>
+<p class="ft">IRMÃOS À OBRA!</p>
+<script>
+const K='55.716.057/0001-83',ok=document.getElementById('ok');
+function fb(){const t=document.createElement('textarea');t.value=K;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();t.setSelectionRange(0,99);let r=false;try{r=document.execCommand('copy')}catch(e){}t.remove();return r}
+document.getElementById('copy').onclick=async()=>{let r=false;try{await navigator.clipboard.writeText(K);r=true}catch(e){r=fb()}ok.textContent=r?'Chave copiada! Agora cole no app do seu banco.':'Toque e segure a chave acima para copiar.'};
+</script>
+</body></html>

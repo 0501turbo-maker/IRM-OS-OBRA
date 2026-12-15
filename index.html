@@ -109,13 +109,18 @@ body{padding-bottom:0}section{display:block}
   <p id="resumo">Entre os dias 14 e 20 de dezembro vamos reformar o novo templo na Rua Flamingos, para inaugurá-lo no culto de domingo, 20/12, às 18h30. O trabalho está dividido em frentes, cada uma com um líder. Escolha onde você pode servir, veja o que falta de material e acompanhe o andamento por aqui.</p>
   <p class="muted" id="endereco"></p>
   <div class="grid">
-   <div class="card"><h3>Quero ser voluntário</h3><p class="muted">Cadastre seu nome, WhatsApp, habilidades e os dias em que pode ajudar.</p><a class="btn" id="btnCad" href="#" target="_blank" rel="noopener">Me cadastrar</a><p class="muted" id="cadHint" hidden>O formulário de cadastro abre em breve.</p></div>
+   <div class="card"><h3>Quero ser voluntário</h3><p class="muted">Cadastre seu nome, WhatsApp, habilidades e os dias em que pode ajudar.</p><div class="row"><a class="btn" id="btnCad" href="#" target="_blank" rel="noopener">Me cadastrar</a><a class="btn sec" href="#horarios">Ver horários</a></div><p class="muted" id="cadHint" hidden>O formulário de cadastro abre em breve.</p></div>
    <div class="card"><h3>Quero contribuir</h3><p class="muted">Doe um material da lista ou contribua em dinheiro pelo PIX.</p><div class="row"><a class="btn" href="#materiais">Ver materiais</a><a class="btn sec" href="#doar">Doar em dinheiro</a></div></div>
    <div class="card"><h3>Ore pela nossa conquista</h3><p class="serif" style="margin:6px 0 0">Mesmo que não possa estar na obra, cubra esta semana em oração: pelos voluntários, pelos líderes, pela segurança de todos e pelo culto de inauguração.</p></div>
    <div class="card"><h3>Convide mais um irmão</h3><p class="muted">Copie o link e mande no WhatsApp.</p><button class="sun" id="convite" style="width:100%;min-height:54px;font-size:18px">COPIAR LINK</button></div>
   </div>
   <h2>Progresso por frente</h2>
   <div class="bars" id="bars"><p class="muted">Carregando…</p></div>
+ </section>
+ <section id="horarios">
+  <h2>Horários das frentes</h2>
+  <p class="muted" style="font-size:17px">Veja quando cada frente vai trabalhar. As agendas são atualizadas pelos líderes ao longo da semana.</p>
+  <div class="grid" id="horList"><p class="muted">Carregando…</p></div>
  </section>
  <section id="materiais">
   <h2>Materiais necessários</h2>
@@ -158,6 +163,7 @@ if(c.versiculo){$('#verso').textContent=c.versiculo;$('#verso').hidden=false}
 const en=c.endereco||'R. Flamingos, 1820 - Centro, Arapongas - PR, 86700-150';const el=$('#endereco');el.textContent='Local: '+en+' · ';const a=document.createElement('a');a.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(en);a.target='_blank';a.rel='noopener';a.textContent='Ver no mapa';el.appendChild(a);
 const fu=String(c.formUrl||'');if(fu.startsWith('https://'))$('#btnCad').href=fu;else{$('#btnCad').hidden=true;$('#cadHint').hidden=false}
 if(c.pix){$('#pix').textContent=c.pix;$('#pixNome').textContent='Chave PIX'+(c.pixNome?' · '+c.pixNome:'')}
+$('#horList').innerHTML=f.map(x=>`<div class="card"><h3>${esc(x.nome)}</h3>${x.lider?`<p class="muted" style="margin:2px 0 6px">Líder: ${esc(x.lider)}</p>`:''}<p style="margin:6px 0 0;font-size:17px;white-space:pre-line">${x.agenda?esc(x.agenda):'<span class="muted">Horários a definir</span>'}</p></div>`).join('')||'<p class="muted">Os horários aparecem aqui em breve.</p>';
 $('#bars').innerHTML=f.map(x=>`<div class="bar"><span>${esc(x.nome)}${x.lider?` <span class="muted">· ${esc(x.lider)}</span>`:''}</span><b>${Number(x.pct)||0}%</b><div class="t"><i style="width:${Number(x.pct)||0}%"></i></div></div>`).join('')||'<p class="muted">As frentes aparecem aqui em breve.</p>';
 const sm=[...ms].sort((a,b)=>(falta(a)===0)-(falta(b)===0)||String(a.nome).localeCompare(b.nome));
 MATS=sm;$('#matList').innerHTML=sm.map((m,i)=>{const fl=falta(m),nec=Number(m.necessario)||0,rec=Number(m.recebido)||0,pp=nec?Math.min(100,Math.round(rec/nec*100)):0;

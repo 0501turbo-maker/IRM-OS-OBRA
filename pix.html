@@ -25,7 +25,7 @@ td.q{text-align:right;white-space:nowrap;font-family:"Bebas Neue",sans-serif;fon
 td.ok{color:var(--olive-d)}
 .how{background:var(--paper);padding:14px 16px;margin-top:24px;font-size:15px;line-height:1.5}
 .how b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:24px;color:var(--brown);display:block}
-.wa{display:block;margin-top:10px;background:var(--brown);color:var(--cream);text-decoration:none;text-align:center;font-family:"Bebas Neue",sans-serif;font-size:22px;letter-spacing:.5px;padding:12px 10px 9px;border-radius:8px}
+.wa{display:block;width:100%;border:0;cursor:pointer;margin-top:10px;background:var(--brown);color:var(--cream);text-decoration:none;text-align:center;font-family:"Bebas Neue",sans-serif;font-size:22px;letter-spacing:.5px;padding:12px 10px 9px;border-radius:8px}
 .ft{text-align:center;font-family:"Bebas Neue",sans-serif;font-size:24px;color:var(--brown);margin-top:28px}
 .card{background:#fbf9f3;box-shadow:0 3px 10px rgba(0,0,0,.15);padding:20px 18px;margin-top:22px;text-align:center}
 .lbl{font-size:12px;letter-spacing:2.2px;text-transform:uppercase;font-weight:500}
@@ -47,13 +47,18 @@ td.ok{color:var(--olive-d)}
 <p class="ok" id="ok" aria-live="polite"></p>
 <p style="font-size:14px;line-height:1.5;color:#6e5a4c">Depois de copiar, abra o app do seu banco, escolha PIX, cole a chave e informe o valor.</p>
 </div>
-<div class="how"><b>DÚVIDAS</b>Fale com os pastores pelo WhatsApp:
-<a class="wa" href="https://wa.me/5543998050044" target="_blank" rel="noopener">Pr. Diego · (43) 99805-0044</a>
-<a class="wa" href="https://wa.me/5543988048626" target="_blank" rel="noopener">Pr. Fabiano · (43) 98804-8626</a></div>
+<div class="how"><b>DÚVIDAS</b>Fale com os pastores. Toque para copiar o número:
+<button class="wa tel" data-n="(43) 99805-0044">Pr. Diego · (43) 99805-0044</button>
+<button class="wa tel" data-n="(43) 98804-8626">Pr. Fabiano · (43) 98804-8626</button></div>
 <p class="ft">IRMÃOS À OBRA!</p>
 <script>
 const K='55.716.057/0001-83',ok=document.getElementById('ok');
 function fb(){const t=document.createElement('textarea');t.value=K;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();t.setSelectionRange(0,99);let r=false;try{r=document.execCommand('copy')}catch(e){}t.remove();return r}
 document.getElementById('copy').onclick=async()=>{let r=false;try{await navigator.clipboard.writeText(K);r=true}catch(e){r=fb()}ok.textContent=r?'Chave copiada! Agora cole no app do seu banco.':'Toque e segure a chave acima para copiar.'};
+</script>
+<script>
+(function(){function cp(v){return navigator.clipboard&&navigator.clipboard.writeText(v).then(()=>true,()=>fb(v))||Promise.resolve(fb(v))}
+function fb(v){const t=document.createElement('textarea');t.value=v;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();t.setSelectionRange(0,99);let r=false;try{r=document.execCommand('copy')}catch(e){}t.remove();return r}
+document.querySelectorAll('button.tel').forEach(b=>b.onclick=()=>cp(b.dataset.n).then(r=>{const o=b.textContent;b.textContent=r?'NÚMERO COPIADO ✓':'TOQUE E SEGURE PARA COPIAR';setTimeout(()=>b.textContent=o,2200)}))})();
 </script>
 </body></html>
